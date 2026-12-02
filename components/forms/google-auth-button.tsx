@@ -2,7 +2,6 @@
 
 import * as React from 'react';
 import Script from 'next/script';
-import { useRouter } from 'next/navigation';
 import * as api from '@/lib/api';
 
 type GoogleCredentialResponse = {
@@ -48,41 +47,45 @@ declare global {
 }
 
 export function GoogleAuthButton({ text, intent = 'login', redirectTo = '/dashboard', onError, onLoadingChange }: GoogleAuthButtonProps) {
-  const router = useRouter();
   const containerRef = React.useRef<HTMLDivElement>(null);
   const [scriptReady, setScriptReady] = React.useState(false);
+  const [authenticating, setAuthenticating] = React.useState(false);
   const clientId = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID;
 
   const handleCredential = React.useCallback(
     async (response: GoogleCredentialResponse) => {
       if (!response.credential) {
         onError('Google did not return a sign-in credential.');
+        onLoadingChange(false);
         return;
       }
 
+      setAuthenticating(true);
       onLoadingChange(true);
       onError('');
 
       try {
         await api.googleAuth(response.credential, intent);
-        router.replace(redirectTo);
+        window.location.replace(redirectTo);
       } catch (error) {
         if (intent === 'signup' && error instanceof api.ApiError && error.code === 'google_account_exists') {
           try {
             await api.googleAuth(response.credential, 'login');
-            router.replace(redirectTo);
+            window.location.replace(redirectTo);
             return;
           } catch (loginError) {
             onError(loginError instanceof Error ? loginError.message : 'Google authentication failed');
+            setAuthenticating(false);
             onLoadingChange(false);
             return;
           }
         }
         onError(error instanceof Error ? error.message : 'Google authentication failed');
+        setAuthenticating(false);
         onLoadingChange(false);
       }
     },
-    [intent, onError, onLoadingChange, redirectTo, router]
+    [intent, onError, onLoadingChange, redirectTo]
   );
 
   React.useEffect(() => {
@@ -134,7 +137,23 @@ export function GoogleAuthButton({ text, intent = 'login', redirectTo = '/dashbo
         strategy="afterInteractive"
         onReady={() => setScriptReady(true)}
       />
-      <div ref={containerRef} className="min-h-11 w-full [&>div]:mx-auto" />
+      <div className="relative min-h-11 w-full">
+        <div
+          ref={containerRef}
+          aria-hidden={authenticating}
+          className={`min-h-11 w-full [&>div]:mx-auto ${authenticating ? 'invisible' : ''}`}
+        />
+        {authenticating ? (
+          <div
+            role="status"
+            aria-live="polite"
+            className="absolute inset-0 inline-flex h-11 w-full items-center justify-center gap-2 rounded-[4px] border border-[#d8d1c4] bg-white text-sm font-semibold text-[#171512]"
+          >
+            <span className="h-4 w-4 animate-spin rounded-full border-2 border-[#d8d1c4] border-t-[#171512]" aria-hidden="true" />
+            Signing you in...
+          </div>
+        ) : null}
+      </div>
     </>
   );
 }

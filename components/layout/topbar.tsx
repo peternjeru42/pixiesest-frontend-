@@ -1,7 +1,7 @@
 'use client';
 import * as React from 'react';
 import Link from 'next/link';
-import { AlertCircle, Bell, Check, Mail, Search, Upload } from 'lucide-react';
+import { Bell, Check, Mail, Search, Upload } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { listUnreadNotifications, markNotificationsRead, type AppNotification } from '@/lib/api/notifications';
 import { useBackgroundUploads } from '@/lib/uploads/use-background-uploads';
@@ -170,17 +170,14 @@ export function Topbar({ crumbs, search }: { crumbs: { label: string; href?: str
 }
 
 function NotificationItem({ item, onMarkRead }: { item: AppNotification; onMarkRead: () => void }) {
-  const failed = item.status === 'failed';
-  const title = failed ? 'Email failed' : 'Email sent';
+  const title = 'Email sent';
   const target = item.collectionTitle || 'Collection';
-  const description = failed
-    ? item.errorMessage || `Email to ${item.recipientEmail} could not be sent.`
-    : `${target} was sent to ${item.recipientEmail}.`;
+  const description = `${target} was sent to ${item.recipientEmail}.`;
 
   return (
     <div className="flex gap-3 px-4 py-3 hover:bg-panel">
-      <div className={cn('mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-md', failed ? 'bg-danger/10 text-danger' : 'bg-teal-600/10 text-teal-700')}>
-        {failed ? <AlertCircle size={16}/> : <Mail size={16}/>}
+      <div className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-md bg-teal-600/10 text-teal-700">
+        <Mail size={16}/>
       </div>
       <div className="min-w-0 flex-1">
         <div className="flex items-start justify-between gap-3">

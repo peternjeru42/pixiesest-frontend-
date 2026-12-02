@@ -6,8 +6,7 @@ export type AppNotification = {
   id: string;
   recipientEmail: string;
   emailType: string;
-  status: 'sent' | 'failed';
-  errorMessage: string;
+  status: 'sent';
   sentAt: string | null;
   createdAt: string;
   collectionId: string | null;
@@ -18,8 +17,7 @@ type BackendNotification = {
   id: string;
   recipient_email: string;
   email_type: string;
-  status: 'sent' | 'failed';
-  error_message?: string;
+  status: 'sent';
   sent_at?: string | null;
   created_at: string;
   collection?: string | null;
@@ -60,7 +58,6 @@ function toNotification(item: BackendNotification): AppNotification {
     recipientEmail: item.recipient_email,
     emailType: item.email_type,
     status: item.status,
-    errorMessage: item.error_message ?? '',
     sentAt: item.sent_at ?? null,
     createdAt: item.created_at,
     collectionId: item.collection ? String(item.collection) : null,
@@ -70,7 +67,7 @@ function toNotification(item: BackendNotification): AppNotification {
 
 export async function listUnreadNotifications() {
   const data = await request<BackendNotification[]>('/notifications/unread/');
-  return data.map(toNotification);
+  return data.filter(item => item.status === 'sent').map(toNotification);
 }
 
 export async function markNotificationsRead(ids?: string[]) {
