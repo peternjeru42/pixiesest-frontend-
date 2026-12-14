@@ -13,6 +13,10 @@ npm run dev
 
 Open http://localhost:3000
 
+## Regional pricing
+
+The landing page and `/pricing` render regional plans on the server. Set `API_BASE_URL` to the server-reachable Django API and set `REGIONAL_PRICING_PROXY_SECRET` to the same strong value used by the backend. Kenya (`KE`) receives fixed KES plans; unknown countries fall back to the international USD catalog. Regional responses are dynamic and use `no-store` caching.
+
 ## Routes
 
 ### Auth

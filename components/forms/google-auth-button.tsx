@@ -102,7 +102,7 @@ export function GoogleAuthButton({ text, intent = 'login', redirectTo = '/dashbo
       auto_select: false,
     });
 
-    const buttonWidth = Math.min(Math.max(container.offsetWidth || 320, 240), 400);
+    const buttonWidth = Math.min(Math.max(container.offsetWidth || 320, 240), 572);
 
     window.google.accounts.id.renderButton(container, {
       theme: 'outline',
@@ -122,7 +122,7 @@ export function GoogleAuthButton({ text, intent = 'login', redirectTo = '/dashbo
       <button
         type="button"
         disabled
-        className="inline-flex h-11 w-full items-center justify-center rounded-[4px] border border-[#d8d1c4] bg-white text-sm font-semibold text-[#7a7265]"
+        className="inline-flex h-[74px] w-full items-center justify-center rounded-none border border-[#d5d5d5] bg-white text-base font-semibold text-[#7a7265]"
       >
         Google auth is not configured
       </button>
@@ -137,17 +137,17 @@ export function GoogleAuthButton({ text, intent = 'login', redirectTo = '/dashbo
         strategy="afterInteractive"
         onReady={() => setScriptReady(true)}
       />
-      <div className="relative min-h-11 w-full">
+      <div className="relative min-h-[74px] w-full overflow-hidden border border-[#d5d5d5] bg-white [&_iframe]:!h-[72px]">
         <div
           ref={containerRef}
           aria-hidden={authenticating}
-          className={`min-h-11 w-full [&>div]:mx-auto ${authenticating ? 'invisible' : ''}`}
+          className={`min-h-[72px] w-full [&>div]:mx-auto ${authenticating ? 'invisible' : ''}`}
         />
         {authenticating ? (
           <div
             role="status"
             aria-live="polite"
-            className="absolute inset-0 inline-flex h-11 w-full items-center justify-center gap-2 rounded-[4px] border border-[#d8d1c4] bg-white text-sm font-semibold text-[#171512]"
+            className="absolute inset-0 inline-flex h-[72px] w-full items-center justify-center gap-2 bg-white text-base font-semibold text-[#171512]"
           >
             <span className="h-4 w-4 animate-spin rounded-full border-2 border-[#d8d1c4] border-t-[#171512]" aria-hidden="true" />
             Signing you in...

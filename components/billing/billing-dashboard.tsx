@@ -134,7 +134,7 @@ export function BillingDashboard() {
               <p className="mt-2 text-sm text-muted">
                 {summary.current_plan.amount_minor === 0
                   ? 'No recurring payment.'
-                  : `$${summary.current_plan.price} USD billed monthly.`}
+                  : `${formatMoney(summary.current_plan.amount_minor, summary.current_plan.currency)} billed monthly.`}
               </p>
               {subscription?.next_payment_at ? (
                 <p className="mt-1 text-sm text-muted">Next payment: {formatDate(subscription.next_payment_at)}</p>
@@ -145,9 +145,11 @@ export function BillingDashboard() {
             </div>
             {subscription ? (
               <div className="flex flex-wrap gap-2">
-                <Button onClick={updatePaymentMethod} disabled={pendingAction !== null}>
-                  <CreditCard size={14} />{pendingAction === 'payment-method' ? 'Opening…' : 'Update card'}
-                </Button>
+                {subscription.automatic_renewal ? (
+                  <Button onClick={updatePaymentMethod} disabled={pendingAction !== null}>
+                    <CreditCard size={14} />{pendingAction === 'payment-method' ? 'Opening…' : 'Update card'}
+                  </Button>
+                ) : null}
                 {isNonRenewing ? (
                   <Button onClick={resume} disabled={pendingAction !== null}>{pendingAction === 'resume' ? 'Resuming…' : 'Resume renewal'}</Button>
                 ) : (
@@ -179,9 +181,9 @@ export function BillingDashboard() {
               <article key={plan.slug} className={cn('flex flex-col rounded-xl border bg-surface p-5', selected ? 'border-ink ring-1 ring-ink' : 'border-line')}>
                 <div className="flex items-start justify-between gap-3">
                   <h3 className="text-base font-semibold">{plan.name}</h3>
-                  {current ? <span className="rounded-full bg-panel px-2 py-1 mono text-[9px] uppercase tracking-wider">Current</span> : null}
+                  {current ? <span className="bg-panel px-2 py-1 mono text-[9px] uppercase tracking-wider">Current</span> : plan.slug === 'pro' ? <span className="bg-ink px-2 py-1 mono text-[9px] uppercase tracking-wider text-bg">Recommended</span> : null}
                 </div>
-                <div className="mt-5"><span className="serif text-4xl">${Number(plan.price).toFixed(0)}</span><span className="text-xs text-muted"> / month</span></div>
+                <div className="mt-5"><span className="serif text-4xl">{formatMoney(plan.amount_minor, plan.currency)}</span><span className="text-xs text-muted"> / month</span></div>
                 <p className="mt-2 text-sm font-medium">{plan.storage_gb.toLocaleString()} GB storage</p>
                 <ul className="my-5 flex-1 space-y-2.5 border-t border-line pt-4">
                   {plan.features.map((feature) => <li key={feature} className="flex gap-2 text-xs leading-5 text-ink-2"><Check className="mt-0.5 shrink-0 text-accent" size={13} /><span>{feature}</span></li>)}
@@ -192,10 +194,10 @@ export function BillingDashboard() {
                   <Button
                     variant={selected ? 'default' : 'outline'}
                     className="w-full"
-                    disabled={current || pendingAction !== null}
+                    disabled={(current && subscription?.automatic_renewal !== false) || pendingAction !== null}
                     onClick={() => checkout(plan)}
                   >
-                    {pendingAction === plan.slug ? <><Loader2 className="animate-spin" size={14} />Opening Paystack…</> : current ? 'Current plan' : `Choose ${plan.name}`}
+                    {pendingAction === plan.slug ? <><Loader2 className="animate-spin" size={14} />Opening Paystack…</> : current && subscription?.automatic_renewal === false ? 'Renew with M-Pesa' : current ? 'Current plan' : `Choose ${plan.name}`}
                   </Button>
                 )}
               </article>
@@ -210,14 +212,14 @@ export function BillingDashboard() {
           {summary.transactions.length ? summary.transactions.map((item) => (
             <div key={item.id} className="grid gap-2 border-b border-line px-5 py-4 last:border-b-0 sm:grid-cols-[1fr_auto_auto] sm:items-center sm:gap-6">
               <div><div className="text-sm font-medium">{item.plan_name}</div><div className="mt-1 mono text-[10px] text-muted">{item.reference}</div></div>
-              <div className="text-sm">${(item.expected_amount_minor / 100).toFixed(2)} {item.currency}</div>
+              <div className="text-sm">{formatMoney(item.expected_amount_minor, item.currency)}</div>
               <div className="flex items-center justify-between gap-3 sm:justify-end"><Status status={item.status} /><span className="text-xs text-muted">{formatDate(item.paid_at ?? item.created_at)}</span></div>
             </div>
           )) : <div className="px-5 py-8 text-center text-sm text-muted">No payments yet.</div>}
         </div>
       </section>
 
-      <p className="flex items-start gap-2 text-xs leading-5 text-muted"><ExternalLink className="mt-0.5 shrink-0" size={12} />Card details are collected and stored by Paystack. Droptop never receives your full card number.</p>
+      <p className="flex items-start gap-2 text-xs leading-5 text-muted"><ExternalLink className="mt-0.5 shrink-0" size={12} />Payments are securely processed by Paystack. Kenyan plans support M-Pesa; international plans use USD payment methods. Droptop grants plan benefits only after payment verification.</p>
     </div>
   );
 }
@@ -245,4 +247,10 @@ function formatBytes(bytes: number) {
 
 function capitalize(value: string) {
   return value.charAt(0).toUpperCase() + value.slice(1);
+}
+
+function formatMoney(amountMinor: number, currency: string) {
+  const amount = amountMinor / 100;
+  if (currency === 'KES') return `KSh ${amount.toLocaleString('en-KE')}`;
+  return `$${amount.toLocaleString('en-US')} USD`;
 }

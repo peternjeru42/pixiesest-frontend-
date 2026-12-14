@@ -4,10 +4,12 @@ const API_BASE_URL = (process.env.NEXT_PUBLIC_API_BASE_URL ?? 'http://localhost:
 
 export type BillingPlan = {
   slug: 'free' | 'basic' | 'plus' | 'pro';
+  identifier: string;
   name: string;
   amount_minor: number;
   price: string;
   currency: string;
+  billing_region: 'international' | 'kenya';
   interval: string;
   storage_limit_bytes: number;
   storage_gb: number;
@@ -18,6 +20,12 @@ export type BillingPlan = {
 export type BillingSubscription = {
   id: string;
   plan: BillingPlan;
+  billing_region: 'international' | 'kenya';
+  currency: string;
+  amount_minor: number;
+  plan_identifier: string;
+  storage_limit_bytes: number;
+  automatic_renewal: boolean;
   status: 'pending' | 'active' | 'past_due' | 'non_renewing' | 'cancelled' | 'expired';
   next_payment_at: string | null;
   grace_period_ends_at: string | null;
@@ -32,6 +40,9 @@ export type BillingTransaction = {
   plan_name: string;
   expected_amount_minor: number;
   currency: string;
+  billing_region: 'international' | 'kenya';
+  plan_identifier: string;
+  storage_limit_bytes: number;
   status: 'initialized' | 'success' | 'failed' | 'abandoned';
   paid_at: string | null;
   created_at: string;
@@ -64,7 +75,8 @@ async function request<T>(path: string, init?: RequestInit, authenticated = true
   const token = authenticated ? getStoredAccessToken() : null;
   if (authenticated && !token) throw new BillingApiError(401, 'Sign in to manage your plan.');
 
-  const response = await fetch(`${API_BASE_URL}${path}`, {
+  const url = path.startsWith('/api/') ? path : `${API_BASE_URL}${path}`;
+  const response = await fetch(url, {
     ...init,
     headers: {
       'Content-Type': 'application/json',
@@ -84,7 +96,7 @@ async function request<T>(path: string, init?: RequestInit, authenticated = true
 }
 
 export function listBillingPlans() {
-  return request<BillingPlan[]>('/billing/plans/', undefined, false);
+  return request<BillingPlan[]>('/api/regional-billing/plans', undefined, false);
 }
 
 export function getBillingSummary() {
@@ -92,7 +104,7 @@ export function getBillingSummary() {
 }
 
 export function startCheckout(plan: BillingPlan['slug']) {
-  return request<{ authorization_url: string; access_code: string; reference: string }>('/billing/checkout/', {
+  return request<{ authorization_url: string; access_code: string; reference: string }>('/api/regional-billing/checkout', {
     method: 'POST',
     body: JSON.stringify({ plan }),
   });

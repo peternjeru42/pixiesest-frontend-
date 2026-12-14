@@ -10,10 +10,10 @@ const variants = {
   danger: 'bg-surface text-danger border-line-2 hover:bg-panel',
 } as const;
 const sizes = {
-  sm: 'h-7 px-2.5 text-xs rounded-md',
-  md: 'h-9 px-3.5 text-[13px] rounded-lg',
-  lg: 'h-11 px-5 text-sm rounded-lg',
-  icon: 'h-9 w-9 rounded-lg',
+  sm: 'h-7 px-2.5 text-xs rounded-none',
+  md: 'h-9 px-3.5 text-[13px] rounded-none',
+  lg: 'h-11 px-5 text-sm rounded-none',
+  icon: 'h-9 w-9 rounded-none',
 } as const;
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {

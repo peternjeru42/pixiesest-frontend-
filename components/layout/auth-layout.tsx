@@ -7,9 +7,26 @@ type AuthLayoutProps = {
   eyebrow?: string;
   title?: string;
   text?: string;
+  centered?: boolean;
 };
 
-export function AuthLayout({ children, image, eyebrow, title, text }: AuthLayoutProps) {
+export function AuthLayout({ children, image, eyebrow, title, text, centered = false }: AuthLayoutProps) {
+  if (centered) {
+    return (
+      <main className="min-h-screen bg-white text-[#222]">
+        <header className="mx-auto flex h-[76px] max-w-7xl items-center px-5 lg:px-8">
+          <Link href="/" className="flex items-center gap-2.5" aria-label="Droptop home">
+            <span className="grid h-9 w-9 place-items-center bg-[#171717] text-sm font-semibold text-white">D</span>
+            <span className="text-[15px] font-semibold tracking-[0.18em]">DROPTOP</span>
+          </Link>
+        </header>
+        <div className="mx-auto flex min-h-[calc(100vh-76px)] w-full max-w-[620px] items-start px-6 pb-16 pt-8 sm:pt-12">
+          <section className="w-full">{children}</section>
+        </div>
+      </main>
+    );
+  }
+
   return (
     <main className="min-h-screen bg-[#f7f5f0] text-[#171512]">
       <header className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 lg:px-8">
