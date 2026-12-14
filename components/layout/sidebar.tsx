@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { CreditCard, FolderOpen, Grid3x3, LayoutDashboard, Shield, User } from 'lucide-react';
 import { LogoutButton } from '@/components/actions/logout-button';
+import { BrandLogo } from '@/components/brand/brand-logo';
 import { listCollections, subscribeToCollectionChanges } from '@/lib/api/collections';
 import { listFolders, subscribeToFolderChanges } from '@/lib/api/folders';
 import { cn } from '@/lib/utils';
@@ -54,8 +55,7 @@ export function Sidebar() {
   return (
     <aside className="hidden lg:flex flex-col w-56 shrink-0 bg-surface border-r border-line sticky top-0 h-screen px-3.5 py-4 gap-3">
       <Link href={homeHref} className="flex items-center gap-2.5 px-2 pb-3 border-b border-line">
-        <span className="w-7 h-7 grid place-items-center rounded-full bg-ink text-bg serif italic text-base">D</span>
-        <span className="serif text-[21px] tracking-wide">Droptop</span>
+        <BrandLogo size={30} nameClassName="text-[18px]" />
       </Link>
 
       <nav className="flex flex-1 flex-col gap-0.5">

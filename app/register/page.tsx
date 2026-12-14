@@ -7,21 +7,16 @@ const PAID_PLANS = new Set(['basic', 'plus', 'pro']);
 export default function RegisterPage({ searchParams }: { searchParams?: { plan?: string } }) {
   const selectedPlan = searchParams?.plan && PAID_PLANS.has(searchParams.plan) ? searchParams.plan : undefined;
   return (
-    <AuthLayout
-      image="https://images.unsplash.com/photo-1525772764200-be829a350797?auto=format&fit=crop&w=1400&q=80"
-      eyebrow="Start free"
-      title="Create a studio account built around gallery delivery."
-      text="Launch your first collections, organize clients and keep the business side close to the work."
-    >
-      <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#786f61]">Sign up</p>
-      <h1 className="font-display text-5xl font-medium leading-none tracking-normal">Create your Droptop account</h1>
-      <p className="mt-3 text-sm leading-6 text-[#625c52]">
+    <AuthLayout centered>
+      <div className="px-7 pb-8 pt-9 sm:px-10 sm:pt-10">
+        <h1 className="font-display text-[34px] font-semibold leading-tight tracking-[-0.04em]">Create account</h1>
+        <p className="mt-2 text-[15px] leading-6 text-[#6e6e73]">Start sharing client work beautifully.</p>
+        <RegisterForm selectedPlan={selectedPlan} />
+      </div>
+      <div className="border-t border-[#e5e5e7] px-6 py-7 text-center text-sm text-[#6e6e73]">
         Already have an account?{' '}
-        <Link href="/login" className="font-semibold text-[#171512] underline underline-offset-4">
-          Log in
-        </Link>
-      </p>
-      <RegisterForm selectedPlan={selectedPlan} />
+        <Link href="/login" className="font-semibold text-[#0066cc] hover:text-[#004f9f]">Sign in</Link>
+      </div>
     </AuthLayout>
   );
 }

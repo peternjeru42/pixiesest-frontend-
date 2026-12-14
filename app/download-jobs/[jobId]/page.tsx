@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { AlertCircle, ArrowLeft, Check, Download } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
+import { BrandLogo } from '@/components/brand/brand-logo';
 import { getPublicDownloadJob, getPublicDownloadJobSignedUrl, type PublicDownloadJob } from '@/lib/api/public-gallery';
 import { formatBytes } from '@/lib/utils';
 
@@ -113,7 +114,7 @@ export default function DownloadJobPage({ params }: { params: { jobId: string } 
     <div className="min-h-screen bg-bg text-ink grid place-items-center px-6">
       <div className="w-full max-w-md text-center">
         <Link href="/" className="serif text-2xl inline-flex items-center gap-2 mb-12">
-          <span className="w-7 h-7 grid place-items-center rounded-full bg-ink text-bg serif italic text-base">D</span>
+          <BrandLogo size={30} showName={false} />
           Droptop
         </Link>
         {stage === 'preparing' && (

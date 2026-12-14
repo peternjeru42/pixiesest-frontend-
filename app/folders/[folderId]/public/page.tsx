@@ -6,6 +6,7 @@ import { ArrowLeft, FolderOpen, Image as ImageIcon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { CollectionCard } from '@/components/data-display/collection-card';
 import { PasswordAccessForm } from '@/components/forms/password-access-form';
+import { BrandLogo } from '@/components/brand/brand-logo';
 import { PublicApiError, getPublicFolder, listPublicFolderCollections } from '@/lib/api/public-gallery';
 import type { Collection, Folder } from '@/lib/types';
 
@@ -82,7 +83,7 @@ export default function FolderPublicPage({ params }: { params: { folderId: strin
     <div className="min-h-screen bg-bg text-ink">
       <nav className="sticky top-0 z-30 flex items-center justify-between border-b border-line bg-bg/85 px-6 py-4 backdrop-blur md:px-9">
         <Link href="/" className="flex items-center gap-2.5">
-          <span className="grid h-6 w-6 place-items-center rounded-full bg-ink text-[12px] text-bg serif italic">D</span>
+          <BrandLogo size={26} showName={false} />
           <span className="serif text-[18px] uppercase tracking-[0.05em]">Droptop</span>
         </Link>
         <div className="flex items-center gap-2">

@@ -2,13 +2,13 @@ import { Suspense } from 'react';
 import { Mail } from 'lucide-react';
 import { AuthLayout } from '@/components/layout/auth-layout';
 import { SignupVerificationForm } from '@/components/forms/signup-verification-form';
+import { BrandLogo } from '@/components/brand/brand-logo';
 
 export default function VerifyPage() {
   return (
     <AuthLayout image="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1400&q=80">
       <div className="flex items-center gap-2.5 mb-9">
-        <span className="w-8 h-8 grid place-items-center rounded-full bg-ink text-bg serif italic text-base">D</span>
-        <span className="serif text-2xl">Droptop</span>
+        <BrandLogo size={34} nameClassName="text-xl" />
       </div>
       <div className="w-14 h-14 grid place-items-center rounded-full bg-accent-soft text-accent mb-5">
         <Mail size={22}/>

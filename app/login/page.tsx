@@ -20,19 +20,16 @@ export default function LoginPage({ searchParams }: LoginPageProps) {
   const redirectTo = getSafeRedirectPath(searchParams?.next);
 
   return (
-    <AuthLayout
-      centered
-    >
-      <div className="text-center">
-      <h1 className="font-display text-[38px] font-normal leading-tight tracking-[-0.02em]">Log in to Droptop</h1>
-      <p className="mt-7 text-lg leading-6 text-[#555]">
-        Don&apos;t have an account?{' '}
-        <Link href="/register" className="font-medium text-[#08a88f] hover:text-[#078a76]">
-          Sign up
-        </Link>
-      </p>
+    <AuthLayout centered>
+      <div className="px-7 pb-8 pt-9 sm:px-10 sm:pt-10">
+        <h1 className="font-display text-[34px] font-semibold leading-tight tracking-[-0.04em]">Welcome back</h1>
+        <p className="mt-2 text-[15px] leading-6 text-[#6e6e73]">Sign in to your Droptop account.</p>
+        <LoginForm redirectTo={redirectTo} />
       </div>
-      <LoginForm redirectTo={redirectTo} />
+      <div className="border-t border-[#e5e5e7] px-6 py-7 text-center text-sm text-[#6e6e73]">
+        Don&apos;t have an account?{' '}
+        <Link href="/register" className="font-semibold text-[#0066cc] hover:text-[#004f9f]">Sign up</Link>
+      </div>
     </AuthLayout>
   );
 }

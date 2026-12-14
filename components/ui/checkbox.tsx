@@ -13,7 +13,7 @@ export function Checkbox({ checked, onCheckedChange, className, id }: { checked:
       onClick={() => onCheckedChange(!checked)}
       className={cn(
         'h-4 w-4 rounded border grid place-items-center transition-colors',
-        checked ? 'bg-ink border-ink text-bg' : 'bg-surface border-line-2',
+        checked ? 'bg-accent border-accent text-white' : 'bg-surface border-line-2',
         className,
       )}
     >{checked && <Check size={11} strokeWidth={3}/>}</button>

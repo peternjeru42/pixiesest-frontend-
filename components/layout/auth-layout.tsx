@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import * as React from 'react';
+import { BrandLogo } from '@/components/brand/brand-logo';
 
 type AuthLayoutProps = {
   children: React.ReactNode;
@@ -13,15 +14,14 @@ type AuthLayoutProps = {
 export function AuthLayout({ children, image, eyebrow, title, text, centered = false }: AuthLayoutProps) {
   if (centered) {
     return (
-      <main className="min-h-screen bg-white text-[#222]">
-        <header className="mx-auto flex h-[76px] max-w-7xl items-center px-5 lg:px-8">
-          <Link href="/" className="flex items-center gap-2.5" aria-label="Droptop home">
-            <span className="grid h-9 w-9 place-items-center bg-[#171717] text-sm font-semibold text-white">D</span>
-            <span className="text-[15px] font-semibold tracking-[0.18em]">DROPTOP</span>
+      <main className="min-h-screen bg-[#eee8e1] text-[#1d1d1f]">
+        <header className="mx-auto flex h-[96px] max-w-7xl items-center justify-center px-5 sm:justify-start lg:px-8">
+          <Link href="/" aria-label="Droptop home">
+            <BrandLogo size={44} nameClassName="text-lg" />
           </Link>
         </header>
-        <div className="mx-auto flex min-h-[calc(100vh-76px)] w-full max-w-[620px] items-start px-6 pb-16 pt-8 sm:pt-12">
-          <section className="w-full">{children}</section>
+        <div className="mx-auto flex min-h-[calc(100vh-96px)] w-full items-start justify-center px-4 pb-14 pt-2 sm:px-6 sm:pt-5">
+          <section className="w-full max-w-[520px] overflow-hidden rounded-[30px] bg-white shadow-[0_28px_80px_rgba(65,51,39,0.14)]">{children}</section>
         </div>
       </main>
     );
@@ -31,10 +31,7 @@ export function AuthLayout({ children, image, eyebrow, title, text, centered = f
     <main className="min-h-screen bg-[#f7f5f0] text-[#171512]">
       <header className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 lg:px-8">
         <Link href="/" className="flex items-center gap-2.5">
-          <span className="grid h-8 w-8 place-items-center rounded-full bg-[#171512] text-sm font-semibold text-[#f7f5f0]">
-            D
-          </span>
-          <span className="text-[15px] font-semibold tracking-[0.18em]">DROPTOP</span>
+          <BrandLogo size={34} />
         </Link>
         <Link href="/" className="text-[13px] font-medium text-[#514c43]">
           Back to site

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { BrandLogo } from '@/components/brand/brand-logo';
 
 const footerGroups = [
   {
@@ -46,7 +47,7 @@ export function SiteFooter() {
           </div>
           <Link
             href="/register"
-            className="inline-flex h-12 w-fit items-center justify-center rounded-full bg-[#1d1d1f] px-6 text-sm font-semibold text-white transition-colors hover:bg-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1d1d1f]"
+            className="inline-flex h-12 w-fit items-center justify-center rounded-xl bg-[#1d1d1f] px-6 text-sm font-semibold text-white transition-colors hover:bg-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1d1d1f]"
           >
             Create a free account
           </Link>
@@ -55,8 +56,7 @@ export function SiteFooter() {
         <div className="grid gap-12 py-12 sm:grid-cols-2 lg:grid-cols-[1.5fr_repeat(3,1fr)] lg:gap-10 lg:py-16">
           <div className="sm:col-span-2 lg:col-span-1">
             <Link href="/" className="inline-flex items-center gap-3" aria-label="Droptop home">
-              <span className="grid h-10 w-10 place-items-center rounded-full bg-[#1d1d1f] text-base font-semibold text-white">D</span>
-              <span className="text-[15px] font-semibold tracking-[0.18em]">DROPTOP</span>
+              <BrandLogo size={42} nameClassName="text-base" />
             </Link>
             <p className="mt-5 max-w-sm text-base leading-7 text-[#6e6e73]">
               A simple, polished way for photographers and videographers to share client work online.

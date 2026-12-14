@@ -3,6 +3,7 @@
 import * as React from 'react';
 import Link from 'next/link';
 import { ChevronDown, FolderHeart, Images, Menu, PlaySquare, X } from 'lucide-react';
+import { BrandLogo } from '@/components/brand/brand-logo';
 
 const products = [
   { href: '/#client-galleries', title: 'Client Galleries', text: 'Deliver private, polished photo galleries.', icon: Images },
@@ -18,8 +19,7 @@ export function MarketingNavbar() {
     <header className="sticky top-0 z-50 border-b border-black/10 bg-white/95 backdrop-blur-xl">
       <div className="mx-auto flex h-[78px] max-w-7xl items-center px-5 lg:px-8">
         <Link href="/" className="mr-auto flex items-center gap-2.5" aria-label="Droptop home">
-          <span className="grid h-9 w-9 place-items-center bg-[#151515] text-sm font-semibold text-white">D</span>
-          <span className="text-[15px] font-semibold tracking-[0.18em]">DROPTOP</span>
+          <BrandLogo size={40} nameClassName="text-base" />
         </Link>
 
         <nav className="hidden h-full items-center gap-10 text-[15px] font-semibold text-[#363636] md:flex">
@@ -55,7 +55,7 @@ export function MarketingNavbar() {
 
         <div className="ml-auto hidden items-center gap-9 md:flex">
           <Link href="/login" className="text-[15px] font-semibold text-[#363636]">Log In</Link>
-          <Link href="/register" data-button className="inline-flex h-12 items-center bg-[#20bca5] px-8 text-[15px] font-semibold text-white transition-colors hover:bg-[#18aa94]">Get Started</Link>
+          <Link href="/register" data-button className="inline-flex h-12 items-center rounded-xl bg-[#0071e3] px-8 text-[15px] font-semibold text-white transition-colors hover:bg-[#0066cc]">Get Started</Link>
         </div>
 
         <button type="button" className="ml-auto grid h-11 w-11 place-items-center border border-[#d8d8d8] md:hidden" aria-label="Toggle navigation" onClick={() => setMobileOpen((value) => !value)}>
@@ -71,7 +71,7 @@ export function MarketingNavbar() {
             <Link href="/#client-galleries" className="px-3 py-3 text-sm font-semibold" onClick={() => setMobileOpen(false)}>Sample</Link>
             <Link href="/pricing" className="px-3 py-3 text-sm font-semibold" onClick={() => setMobileOpen(false)}>Pricing</Link>
             <Link href="/login" className="px-3 py-3 text-sm font-semibold" onClick={() => setMobileOpen(false)}>Log In</Link>
-            <Link href="/register" data-button className="mt-3 inline-flex h-12 items-center justify-center bg-[#20bca5] px-6 text-sm font-semibold text-white" onClick={() => setMobileOpen(false)}>Get Started</Link>
+            <Link href="/register" data-button className="mt-3 inline-flex h-12 items-center justify-center rounded-xl bg-[#0071e3] px-6 text-sm font-semibold text-white hover:bg-[#0066cc]" onClick={() => setMobileOpen(false)}>Get Started</Link>
           </div>
         </nav>
       ) : null}

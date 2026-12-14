@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { CreditCard, FolderOpen, Grid3x3, LayoutDashboard, Menu, Shield, User, X, type LucideIcon } from 'lucide-react';
 import { LogoutButton } from '@/components/actions/logout-button';
+import { BrandLogo } from '@/components/brand/brand-logo';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { useAuthRole } from './use-auth-role';
@@ -67,8 +68,7 @@ export function MobileNav() {
           >
             <div className="flex items-center justify-between border-b border-line px-5 py-4">
               <Link href={homeHref} onClick={() => setOpen(false)} className="flex min-w-0 items-center gap-2.5">
-                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-ink text-bg serif italic text-base">D</span>
-                <span className="serif text-[24px] tracking-wide">Droptop</span>
+                <BrandLogo size={34} nameClassName="text-[20px]" />
               </Link>
               <Button size="icon" variant="ghost" aria-label="Close navigation" onClick={() => setOpen(false)}>
                 <X size={18}/>

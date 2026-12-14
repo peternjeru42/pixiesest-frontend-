@@ -1,5 +1,6 @@
 'use client';
 import * as React from 'react';
+import { BrandLogo } from '@/components/brand/brand-logo';
 import { useRouter } from 'next/navigation';
 import { ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -54,7 +55,7 @@ export function PasswordAccessForm({
 
   return (
     <form onSubmit={submit} className="relative z-10 w-full max-w-sm p-8 text-center">
-      <span className="block w-9 h-9 rounded-full bg-bg text-ink grid place-items-center mx-auto mb-7 serif italic text-lg">D</span>
+      <BrandLogo size={38} showName={false} className="mx-auto mb-7 flex w-fit" />
       {resourceSubtitle && <div className="mono text-[10.5px] tracking-[0.14em] text-bg/70 mb-3">{resourceSubtitle.toUpperCase()}</div>}
       <h1 className="serif text-5xl font-medium tracking-tight text-bg mb-7">{resourceTitle}</h1>
       <p className="text-sm opacity-80 text-bg mb-6 leading-relaxed">This gallery is private. Please enter the password your photographer provided.</p>
