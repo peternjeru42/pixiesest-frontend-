@@ -2,9 +2,10 @@
 
 import * as React from 'react';
 import { useSearchParams } from 'next/navigation';
-import { AlertCircle, Apple, Check, CreditCard, ExternalLink, Loader2, Smartphone, WalletCards } from 'lucide-react';
+import { AlertCircle, Check, CreditCard, ExternalLink, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
+import { PaymentMethodIcon } from '@/components/billing/payment-method-icon';
 import {
   cancelSubscription,
   getBillingSummary,
@@ -174,15 +175,13 @@ export function BillingDashboard() {
           <div className="eyebrow mb-2">Secure checkout</div>
           <h2 className="serif text-2xl">Available payment methods</h2>
           <p className="mt-1 text-sm text-muted">
-            {paymentMethods.some((method) => method.id === 'mpesa')
-              ? 'Kenyan subscriptions are paid in KES through a verified M-Pesa prompt.'
-              : 'Paystack shows the wallet options supported by your browser and device.'}
+            Paystack shows the methods supported by your plan currency, browser, device, and merchant account.
           </p>
         </div>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {paymentMethods.map((method) => (
             <div key={method.id} className="flex min-h-24 gap-3 border border-line bg-bg p-4">
-              <PaymentMethodIcon method={method.id} />
+              <PaymentMethodIcon method={method.id} className="mt-0.5 h-6 w-14 shrink-0" />
               <div>
                 <div className="text-sm font-semibold">{method.name}</div>
                 <p className="mt-1 text-xs leading-5 text-muted">{method.description}</p>
@@ -243,17 +242,9 @@ export function BillingDashboard() {
         </div>
       </section>
 
-      <p className="flex items-start gap-2 text-xs leading-5 text-muted"><ExternalLink className="mt-0.5 shrink-0" size={12} />Payments are securely processed by Paystack. M-Pesa is used for Kenyan KES plans; cards, Apple Pay and Google Pay are available for international USD plans when supported by the customer&apos;s device. Droptop grants plan benefits only after server-side payment verification.</p>
+      <p className="flex items-start gap-2 text-xs leading-5 text-muted"><ExternalLink className="mt-0.5 shrink-0" size={12} />Payments are securely processed by Paystack. Kenyan KES plans support cards, Apple Pay, Google Pay and M-Pesa when the customer&apos;s device and Paystack account are eligible. M-Pesa is KES-only. Droptop grants plan benefits only after server-side payment verification.</p>
     </div>
   );
-}
-
-function PaymentMethodIcon({ method }: { method: BillingPlan['payment_methods'][number]['id'] }) {
-  const className = 'mt-0.5 shrink-0 text-ink';
-  if (method === 'apple_pay') return <Apple className={className} size={18} />;
-  if (method === 'google_pay') return <WalletCards className={className} size={18} />;
-  if (method === 'mpesa') return <Smartphone className={className} size={18} />;
-  return <CreditCard className={className} size={18} />;
 }
 
 function formatChannel(channel: string) {

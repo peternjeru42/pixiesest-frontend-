@@ -2,7 +2,7 @@
 import * as React from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { ArrowLeft, Image as ImageIcon, Share2, Trash2 } from 'lucide-react';
+import { ArrowLeft, Image as ImageIcon, Share2, Trash2, Upload } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { StatsCard } from '@/components/data-display/stats-card';
 import { DeleteCollectionDialog } from '@/components/actions/delete-collection-dialog';
@@ -56,6 +56,9 @@ export function CollectionDetailHeader({
           <Link href="/collections"><ArrowLeft size={12}/>Collections</Link>
         </Button>
         <div className="absolute top-5 right-6 flex gap-2 lg:right-10">
+          <Button size="sm" className="bg-bg/95 hover:bg-bg" onClick={() => router.push(`/collections/${c.id}/media/upload`)}>
+            <Upload size={12}/>Upload
+          </Button>
           <Button size="sm" className="bg-bg/95 hover:bg-bg" onClick={() => setShareOpen(true)}>
             <Share2 size={12}/>Share
           </Button>

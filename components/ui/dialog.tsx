@@ -9,6 +9,30 @@ export interface DialogProps {
   onOpenChange: (v: boolean) => void;
   children: React.ReactNode;
 }
+
+let scrollLockCount = 0;
+let previousBodyOverflow = '';
+let previousBodyPaddingRight = '';
+
+function lockPageScroll() {
+  if (scrollLockCount === 0) {
+    previousBodyOverflow = document.body.style.overflow;
+    previousBodyPaddingRight = document.body.style.paddingRight;
+    const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+    document.body.style.overflow = 'hidden';
+    if (scrollbarWidth > 0) document.body.style.paddingRight = `${scrollbarWidth}px`;
+  }
+  scrollLockCount += 1;
+}
+
+function unlockPageScroll() {
+  scrollLockCount = Math.max(0, scrollLockCount - 1);
+  if (scrollLockCount === 0) {
+    document.body.style.overflow = previousBodyOverflow;
+    document.body.style.paddingRight = previousBodyPaddingRight;
+  }
+}
+
 export function Dialog({ open, onOpenChange, children }: DialogProps) {
   const [mounted, setMounted] = React.useState(false);
 
@@ -20,8 +44,11 @@ export function Dialog({ open, onOpenChange, children }: DialogProps) {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onOpenChange(false); };
     window.addEventListener('keydown', onKey);
-    document.body.style.overflow = 'hidden';
-    return () => { window.removeEventListener('keydown', onKey); document.body.style.overflow = ''; };
+    lockPageScroll();
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      unlockPageScroll();
+    };
   }, [open, onOpenChange]);
   if (!open || !mounted) return null;
   return createPortal(
@@ -29,7 +56,7 @@ export function Dialog({ open, onOpenChange, children }: DialogProps) {
       className="fixed inset-0 z-[100] flex items-end justify-center bg-ink/45 p-2 backdrop-blur-[2px] animate-in fade-in-0 sm:grid sm:place-items-center sm:p-6"
       onClick={() => onOpenChange(false)}
     >
-      <div onClick={(e) => e.stopPropagation()}>{children}</div>
+      <div className="w-full" onClick={(e) => e.stopPropagation()}>{children}</div>
     </div>,
     document.body,
   );

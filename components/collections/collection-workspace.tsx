@@ -1,8 +1,7 @@
 'use client';
 import * as React from 'react';
-import Link from 'next/link';
 import { notFound, useRouter } from 'next/navigation';
-import { ChevronRight, Download, Folder, Palette, Plus, Shield, Trash2, Upload, X } from 'lucide-react';
+import { ChevronRight, Download, Folder, Palette, Plus, Shield, Trash2, X } from 'lucide-react';
 import { AdminLayout } from '@/components/layout/admin-layout';
 import { CollectionDetailHeader, type CollectionMainTab } from '@/components/layout/collection-detail-header';
 import { Button } from '@/components/ui/button';
@@ -12,6 +11,9 @@ import { Select } from '@/components/ui/select';
 import { ActivityTimeline } from '@/components/data-display/activity-timeline';
 import { SetCard } from '@/components/data-display/set-card';
 import { SetForm } from '@/components/forms/set-form';
+import { PrivacySettingsForm } from '@/components/forms/privacy-settings-form';
+import { DownloadSettingsForm } from '@/components/forms/download-settings-form';
+import { DesignSettingsForm } from '@/components/forms/design-settings-form';
 import { MediaGrid } from '@/components/media/media-grid';
 import { MediaLightbox } from '@/components/media/media-lightbox';
 import { getCachedCollections, getCollection, subscribeToCollectionChanges } from '@/lib/api/collections';
@@ -49,6 +51,7 @@ export function CollectionWorkspace({
   const [deleteError, setDeleteError] = React.useState('');
   const [downloading, setDownloading] = React.useState(false);
   const [bulkError, setBulkError] = React.useState('');
+  const [settingsDialog, setSettingsDialog] = React.useState<'privacy' | 'downloads' | 'design' | null>(null);
 
   React.useEffect(() => {
     setActiveTab(initialTab);
@@ -248,9 +251,6 @@ export function CollectionWorkspace({
           {activeTab === 'sets' && (
             <Button variant="outline" onClick={() => setSetDialogOpen(true)}><Plus size={14}/>New set</Button>
           )}
-          <Button variant="default" onClick={() => router.push(`/collections/${collection.id}/media/upload`)}>
-            <Upload size={14}/>Upload
-          </Button>
         </div>
 
         {activeTab === 'sets' && (
@@ -300,21 +300,46 @@ export function CollectionWorkspace({
         {activeTab === 'settings' && (
           <div className="grid max-w-3xl gap-3">
             {[
-              { href: `/collections/${collection.id}/settings/privacy`, icon: Shield, title: 'Privacy', sub: 'Password, client access, visitor email capture.' },
-              { href: `/collections/${collection.id}/settings/downloads`, icon: Download, title: 'Downloads', sub: 'Originals, web-size, gallery ZIP, PIN, and more.' },
-              { href: `/collections/${collection.id}/settings/design`, icon: Palette, title: 'Design', sub: 'Cover, layout, theme, fonts, and color.' },
+              { id: 'privacy' as const, icon: Shield, title: 'Privacy', sub: 'Password, client access, visitor email capture.' },
+              { id: 'downloads' as const, icon: Download, title: 'Downloads', sub: 'Originals, web-size, gallery ZIP, PIN, and more.' },
+              { id: 'design' as const, icon: Palette, title: 'Design', sub: 'Cover, layout, theme, fonts, and color.' },
             ].map(section => (
-              <Link key={section.href} href={section.href} className="flex items-center gap-5 rounded-md border border-line bg-surface p-5 transition-shadow hover:shadow-lift">
+              <button
+                type="button"
+                key={section.id}
+                onClick={() => setSettingsDialog(section.id)}
+                className="flex w-full items-center gap-5 rounded-md border border-line bg-surface p-5 text-left transition-shadow hover:shadow-lift"
+              >
                 <div className="grid h-11 w-11 place-items-center rounded-full bg-panel text-ink-2"><section.icon size={18}/></div>
                 <div className="flex-1">
                   <div className="serif text-[20px]">{section.title}</div>
                   <div className="mt-0.5 text-sm text-muted">{section.sub}</div>
                 </div>
                 <ChevronRight size={16} className="text-muted"/>
-              </Link>
+              </button>
             ))}
           </div>
         )}
+
+        <Dialog open={settingsDialog !== null} onOpenChange={(open) => !open && setSettingsDialog(null)}>
+          <DialogContent size="lg" onClose={() => setSettingsDialog(null)}>
+            <DialogHeader>
+              <DialogTitle>{settingsDialog === 'privacy' ? 'Privacy' : settingsDialog === 'downloads' ? 'Downloads' : 'Design'}</DialogTitle>
+              <DialogDescription>
+                {settingsDialog === 'privacy'
+                  ? 'Choose who can open this collection and what visitors need to enter.'
+                  : settingsDialog === 'downloads'
+                    ? 'Control which files clients can save and the available quality.'
+                    : 'Customize how this collection appears to clients.'}
+              </DialogDescription>
+            </DialogHeader>
+            <DialogBody className="max-h-[calc(100dvh-9rem)] overflow-y-auto pb-6">
+              {settingsDialog === 'privacy' ? <PrivacySettingsForm c={collection}/> : null}
+              {settingsDialog === 'downloads' ? <DownloadSettingsForm collection={collection}/> : null}
+              {settingsDialog === 'design' ? <DesignSettingsForm/> : null}
+            </DialogBody>
+          </DialogContent>
+        </Dialog>
 
         {selected.size > 0 && (
           <div className="fixed inset-x-3 bottom-3 z-30 mx-auto max-w-xl rounded-2xl bg-ink px-3 py-3 text-sm text-bg shadow-deep sm:bottom-5 sm:left-1/2 sm:right-auto sm:w-[min(92vw,560px)] sm:-translate-x-1/2 sm:rounded-full sm:px-4 sm:py-2.5">
