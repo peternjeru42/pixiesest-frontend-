@@ -13,6 +13,11 @@ export type BillingPlan = {
   interval: string;
   storage_limit_bytes: number;
   storage_gb: number;
+  payment_methods: Array<{
+    id: 'card' | 'apple_pay' | 'google_pay' | 'mpesa';
+    name: string;
+    description: string;
+  }>;
   features: string[];
   display_order: number;
 };
@@ -44,6 +49,7 @@ export type BillingTransaction = {
   plan_identifier: string;
   storage_limit_bytes: number;
   status: 'initialized' | 'success' | 'failed' | 'abandoned';
+  channel: string;
   paid_at: string | null;
   created_at: string;
 };
