@@ -178,14 +178,26 @@ export function BillingDashboard() {
             Paystack shows the methods supported by your plan currency, browser, device, and merchant account.
           </p>
         </div>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-2 rounded-[24px] bg-[#f0f2f4] p-2 sm:p-3 lg:grid-cols-4">
           {paymentMethods.map((method) => (
-            <div key={method.id} className="flex min-h-24 gap-3 border border-line bg-bg p-4">
-              <PaymentMethodIcon method={method.id} className="mt-0.5 h-6 w-14 shrink-0" />
-              <div>
-                <div className="text-sm font-semibold">{method.name}</div>
-                <p className="mt-1 text-xs leading-5 text-muted">{method.description}</p>
-              </div>
+            <div
+              key={method.id}
+              className={cn(
+                'flex min-h-[82px] items-center justify-center rounded-[16px] bg-white px-4 py-3 shadow-[0_1px_2px_rgba(0,0,0,0.04)] sm:min-h-[92px]',
+                method.id === 'apple_pay' ? 'overflow-hidden' : 'border-2 border-[#34383c]',
+              )}
+              aria-label={method.name}
+            >
+              <PaymentMethodIcon
+                method={method.id}
+                className={cn(
+                  'h-10 w-full max-w-[132px]',
+                  method.id === 'apple_pay' && 'h-[62px] max-w-[150px]',
+                  method.id === 'mpesa' && 'h-12 max-w-[140px]',
+                  method.id === 'card' && 'h-9 max-w-[112px]',
+                )}
+              />
+              <span className="sr-only">{method.description}</span>
             </div>
           ))}
         </div>

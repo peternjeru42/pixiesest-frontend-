@@ -17,5 +17,5 @@ export function PaymentMethodIcon({ method, className }: { method: PaymentMethod
 }
 
 function BrandImage({ src, alt, className }: { src: string; alt: string; className?: string }) {
-  return <Image src={src} alt={alt} width={56} height={24} className={cn('object-contain object-left', className)}/>;
+  return <Image src={src} alt={alt} width={150} height={62} className={cn('object-contain object-center', className)}/>;
 }

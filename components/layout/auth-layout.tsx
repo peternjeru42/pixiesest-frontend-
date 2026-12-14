@@ -21,7 +21,7 @@ export function AuthLayout({ children, image, eyebrow, title, text, centered = f
           </Link>
         </header>
         <div className="mx-auto flex min-h-[calc(100vh-96px)] w-full items-start justify-center px-4 pb-14 pt-2 sm:px-6 sm:pt-5">
-          <section className="w-full max-w-[520px] overflow-hidden rounded-[30px] bg-white shadow-[0_28px_80px_rgba(65,51,39,0.14)]">{children}</section>
+          <section className="flex w-full max-w-[520px] justify-center">{children}</section>
         </div>
       </main>
     );
