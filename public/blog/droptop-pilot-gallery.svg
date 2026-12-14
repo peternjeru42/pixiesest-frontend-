@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="840" viewBox="0 0 1400 840" role="img" aria-labelledby="title desc">
+  <title id="title">Droptop pilot gallery test</title>
+  <desc id="desc">An illustrated pilot gallery checklist covering secure sharing, client favorites, and full-resolution downloads.</desc>
+  <rect width="1400" height="840" fill="#dfe7dd"/>
+  <rect x="96" y="72" width="1208" height="696" rx="28" fill="#fbfaf7" stroke="#bcc8b8" stroke-width="2"/>
+  <rect x="96" y="72" width="1208" height="88" rx="28" fill="#191917"/>
+  <text x="150" y="128" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#fff">Droptop pilot gallery</text>
+  <rect x="150" y="210" width="500" height="420" rx="20" fill="#e3dfd5"/>
+  <rect x="184" y="246" width="432" height="214" rx="14" fill="#b7b1a4"/>
+  <circle cx="400" cy="353" r="56" fill="#f7f5ef" opacity=".75"/>
+  <path d="M375 376l33-47 41 58h-96z" fill="#8e887c"/>
+  <text x="184" y="510" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#25241f">Pilot wedding gallery</text>
+  <text x="184" y="550" font-family="Arial, sans-serif" font-size="18" fill="#68655f">Test from the client side before migration.</text>
+  <g font-family="Arial, sans-serif">
+    <text x="720" y="236" font-size="17" font-weight="700" fill="#77736b">CLIENT TEST CHECKLIST</text>
+    <circle cx="746" cy="310" r="20" fill="#426047"/><path d="M736 310l7 8 14-17" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><text x="790" y="319" font-size="23" fill="#302f2b">Secure gallery link opens</text>
+    <circle cx="746" cy="390" r="20" fill="#426047"/><path d="M736 390l7 8 14-17" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><text x="790" y="399" font-size="23" fill="#302f2b">Client favorite saves</text>
+    <circle cx="746" cy="470" r="20" fill="#426047"/><path d="M736 470l7 8 14-17" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><text x="790" y="479" font-size="23" fill="#302f2b">Full-resolution download works</text>
+    <circle cx="746" cy="550" r="20" fill="#426047"/><path d="M736 550l7 8 14-17" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><text x="790" y="559" font-size="23" fill="#302f2b">Phone and desktop checked</text>
+  </g>
+  <rect x="720" y="620" width="470" height="56" rx="28" fill="#191917"/>
+  <text x="955" y="656" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#fff">Ready for the overlap period</text>
+  <text x="150" y="715" font-family="Arial, sans-serif" font-size="16" fill="#77736b">Illustrated walkthrough — labels reflect the migration checks in this guide.</text>
+</svg>

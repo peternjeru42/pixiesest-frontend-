@@ -1,4 +1,7 @@
 import { competitorArticles } from './competitor-articles';
+import { budgetArticles } from './budget-articles';
+import { costArticles } from './cost-articles';
+import { featureArticles } from './feature-articles';
 
 export type BlogSource = {
   id: string;
@@ -47,6 +50,40 @@ export type BlogArticle = {
   publishedDate?: string;
   modifiedDate?: string;
   sections?: { heading: string; paragraphs: string[] }[];
+  compact?: {
+    intro: string[];
+    columns: string[];
+    comparisonRows: { label: string; values: string[] }[];
+    comparisonNote?: string;
+    switchHeading?: string;
+    switchBullets?: string[];
+    migrationSteps?: string[];
+    checklistBullets: string[];
+    screenshots?: { src: string; alt: string; caption: string }[];
+    cta: string;
+    wordCount: number;
+  };
+  cost?: {
+    intro: string[];
+    math: string[];
+    payingBullets: string[];
+    comparisonRows: { label: string; values: [string, string, string, string] }[];
+    alternative: string[];
+    checkpoints?: { label: string; verdict: string }[];
+    cta: string;
+    wordCount: number;
+  };
+  feature?: {
+    intro: string[];
+    quickAnswer: string[];
+    columns: string[];
+    comparisonRows: { label: string; values: string[] }[];
+    whyBullets: string[];
+    alternative: string[];
+    checklistBullets: string[];
+    cta: string;
+    wordCount: number;
+  };
 };
 
 export const researchDate = 'November 19, 2026';
@@ -387,7 +424,7 @@ const pixiesetArticles: BlogArticle[] = [
   },
 ];
 
-export const articles: BlogArticle[] = [...pixiesetArticles, ...competitorArticles];
+export const articles: BlogArticle[] = [...featureArticles, ...costArticles, ...budgetArticles, ...pixiesetArticles, ...competitorArticles];
 
 export function getArticle(slug: string) {
   return articles.find(article => article.slug === slug);

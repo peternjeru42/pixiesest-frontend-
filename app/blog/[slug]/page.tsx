@@ -4,6 +4,9 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Check, Minus, ShieldCheck } from 'lucide-react';
 import { BlogFooter, BlogHeader } from '@/components/blog/blog-shell';
+import { CompactArticle } from '@/components/blog/compact-article';
+import { CostArticle } from '@/components/blog/cost-article';
+import { FeatureArticle } from '@/components/blog/feature-article';
 import {
   articles,
   getArticle,
@@ -50,6 +53,21 @@ export default function ArticlePage({ params }: ArticlePageProps) {
   const category = article.category ?? 'Pixieset alternatives';
   const articlePublishedDate = article.publishedDate ?? publishedDate;
   const articleModifiedDate = article.modifiedDate ?? modifiedDate;
+
+  if (article.feature) {
+    const featureRelated = article.related.map(slug => getArticle(slug)).filter((item): item is NonNullable<typeof item> => Boolean(item));
+    return <FeatureArticle article={article} related={featureRelated}/>;
+  }
+
+  if (article.cost) {
+    const costRelated = article.related.map(slug => getArticle(slug)).filter((item): item is NonNullable<typeof item> => Boolean(item));
+    return <CostArticle article={article} related={costRelated}/>;
+  }
+
+  if (article.compact) {
+    const compactRelated = article.related.map(slug => getArticle(slug)).filter((item): item is NonNullable<typeof item> => Boolean(item));
+    return <CompactArticle article={article} related={compactRelated}/>;
+  }
 
   const picks = article.picks.map(pick => ({ ...pick, product: getProduct(pick.productId) })).filter(item => item.product);
   const sourceIds = new Set(['pixieset', ...picks.flatMap(item => item.product?.sourceIds ?? [])]);

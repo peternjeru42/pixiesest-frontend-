@@ -19,8 +19,12 @@ export const metadata: Metadata = {
 
 export default function BlogIndexPage() {
   const [featured, ...rest] = articles;
+  const featureArticles = rest.filter(article => article.category === 'Feature comparisons');
+  const costArticles = rest.filter(article => article.category === 'Cost breakdowns');
+  const budgetArticles = rest.filter(article => article.category === 'Budget gallery guides');
   const pixiesetArticles = rest.filter(article => (article.category ?? 'Pixieset alternatives') === 'Pixieset alternatives');
   const platformArticles = rest.filter(article => article.category === 'Platform comparisons');
+  const readTime = (article: (typeof articles)[number]) => article.compact || article.cost || article.feature ? '3 min read' : '8–12 min read';
   return (
     <main className="min-h-screen bg-[#fbfaf7] text-[#181816]">
       <BlogHeader/>
@@ -48,7 +52,7 @@ export default function BlogIndexPage() {
           <div className="flex flex-col justify-between p-7 sm:p-10 lg:p-14">
             <div>
               <div className="flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#77736b]">
-                <span>Featured</span><span>•</span><span>12 min read</span>
+                <span>Featured</span><span>•</span><span>{readTime(featured)}</span>
               </div>
               <h2 className="mt-7 text-4xl font-semibold leading-[1.02] tracking-[-0.045em] sm:text-5xl">{featured.h1}</h2>
               <p className="mt-6 text-[16px] leading-7 text-[#66635d]">{featured.dek}</p>
@@ -61,10 +65,79 @@ export default function BlogIndexPage() {
         </Link>
       </section>
 
+      <section id="feature-comparisons" className="mx-auto max-w-[1400px] scroll-mt-24 px-5 pb-24 lg:px-10">
+        <div className="mb-8 flex items-end justify-between border-b border-black/10 pb-5">
+          <div>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.17em] text-[#77736b]">Pay for the workflow you use</p>
+            <h2 className="mt-2 text-2xl font-semibold tracking-[-0.03em]">Gallery feature comparisons</h2>
+          </div>
+          <span className="text-xs text-[#77736b]">{featureArticles.length + 1} articles</span>
+        </div>
+        <div className="grid gap-x-7 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
+          {featureArticles.map(article => (
+            <Link key={article.slug} href={`/blog/${article.slug}`} className="group">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-[18px] bg-[#e7e4dc]">
+                <Image src={article.hero.src} alt={article.hero.alt} fill sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" className="object-cover transition duration-500 group-hover:scale-[1.025]"/>
+                <div className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] backdrop-blur">Feature comparison</div>
+              </div>
+              <h3 className="mt-5 text-2xl font-semibold leading-[1.08] tracking-[-0.035em] group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4">{article.h1}</h3>
+              <p className="mt-3 line-clamp-2 text-sm leading-6 text-[#68655f]">{article.dek}</p>
+              <div className="mt-4 flex items-center gap-2 text-xs font-medium text-[#77736b]"><Clock3 size={13}/> {readTime(article)}</div>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section id="cost-breakdowns" className="mx-auto max-w-[1400px] scroll-mt-24 px-5 pb-24 lg:px-10">
+        <div className="mb-8 flex items-end justify-between border-b border-black/10 pb-5">
+          <div>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.17em] text-[#77736b]">Let the arithmetic decide</p>
+            <h2 className="mt-2 text-2xl font-semibold tracking-[-0.03em]">Gallery cost breakdowns</h2>
+          </div>
+          <span className="text-xs text-[#77736b]">{costArticles.length} articles</span>
+        </div>
+        <div className="grid gap-x-7 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
+          {costArticles.map(article => (
+            <Link key={article.slug} href={`/blog/${article.slug}`} className="group">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-[18px] bg-[#e7e4dc]">
+                <Image src={article.hero.src} alt={article.hero.alt} fill sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" className="object-cover transition duration-500 group-hover:scale-[1.025]"/>
+                <div className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] backdrop-blur">Cost breakdown</div>
+              </div>
+              <h3 className="mt-5 text-2xl font-semibold leading-[1.08] tracking-[-0.035em] group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4">{article.h1}</h3>
+              <p className="mt-3 line-clamp-2 text-sm leading-6 text-[#68655f]">{article.dek}</p>
+              <div className="mt-4 flex items-center gap-2 text-xs font-medium text-[#77736b]"><Clock3 size={13}/> {readTime(article)}</div>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section id="budget-gallery-guides" className="mx-auto max-w-[1400px] scroll-mt-24 px-5 pb-24 lg:px-10">
+        <div className="mb-8 flex items-end justify-between border-b border-black/10 pb-5">
+          <div>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.17em] text-[#77736b]">Spend less without looking cheaper</p>
+            <h2 className="mt-2 text-2xl font-semibold tracking-[-0.03em]">Budget gallery guides</h2>
+          </div>
+          <span className="text-xs text-[#77736b]">{budgetArticles.length} articles</span>
+        </div>
+        <div className="grid gap-x-7 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
+          {budgetArticles.map(article => (
+            <Link key={article.slug} href={`/blog/${article.slug}`} className="group">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-[18px] bg-[#e7e4dc]">
+                <Image src={article.hero.src} alt={article.hero.alt} fill sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" className="object-cover transition duration-500 group-hover:scale-[1.025]"/>
+                <div className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] backdrop-blur">Budget gallery guide</div>
+              </div>
+              <h3 className="mt-5 text-2xl font-semibold leading-[1.08] tracking-[-0.035em] group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4">{article.h1}</h3>
+              <p className="mt-3 line-clamp-2 text-sm leading-6 text-[#68655f]">{article.dek}</p>
+              <div className="mt-4 flex items-center gap-2 text-xs font-medium text-[#77736b]"><Clock3 size={13}/> {readTime(article)}</div>
+            </Link>
+          ))}
+        </div>
+      </section>
+
       <section id="pixieset-alternatives" className="mx-auto max-w-[1400px] scroll-mt-24 px-5 pb-24 lg:px-10">
         <div className="mb-8 flex items-end justify-between border-b border-black/10 pb-5">
           <h2 className="text-2xl font-semibold tracking-[-0.03em]">Pixieset alternatives</h2>
-          <span className="text-xs text-[#77736b]">{pixiesetArticles.length + 1} articles</span>
+          <span className="text-xs text-[#77736b]">{pixiesetArticles.length} articles</span>
         </div>
         <div className="grid gap-x-7 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
           {pixiesetArticles.map(article => (
@@ -75,7 +148,7 @@ export default function BlogIndexPage() {
               </div>
               <h3 className="mt-5 text-2xl font-semibold leading-[1.08] tracking-[-0.035em] group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4">{article.h1}</h3>
               <p className="mt-3 line-clamp-2 text-sm leading-6 text-[#68655f]">{article.dek}</p>
-              <div className="mt-4 flex items-center gap-2 text-xs font-medium text-[#77736b]"><Clock3 size={13}/> 8–12 min read</div>
+              <div className="mt-4 flex items-center gap-2 text-xs font-medium text-[#77736b]"><Clock3 size={13}/> {readTime(article)}</div>
             </Link>
           ))}
         </div>
@@ -98,7 +171,7 @@ export default function BlogIndexPage() {
               </div>
               <h3 className="mt-5 text-2xl font-semibold leading-[1.08] tracking-[-0.035em] group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4">{article.h1}</h3>
               <p className="mt-3 line-clamp-2 text-sm leading-6 text-[#68655f]">{article.dek}</p>
-              <div className="mt-4 flex items-center gap-2 text-xs font-medium text-[#77736b]"><Clock3 size={13}/> 8–12 min read</div>
+              <div className="mt-4 flex items-center gap-2 text-xs font-medium text-[#77736b]"><Clock3 size={13}/> {readTime(article)}</div>
             </Link>
           ))}
         </div>

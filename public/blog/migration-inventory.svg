@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="840" viewBox="0 0 1400 840" role="img" aria-labelledby="title desc">
+  <title id="title">Client gallery migration inventory</title>
+  <desc id="desc">An illustrated migration inventory with rows for gallery files, favorites, client links, and domain records.</desc>
+  <rect width="1400" height="840" fill="#e9e5db"/>
+  <rect x="105" y="76" width="1190" height="688" rx="26" fill="#fff" stroke="#c9c4b8" stroke-width="2"/>
+  <rect x="105" y="76" width="1190" height="82" rx="26" fill="#191917"/>
+  <circle cx="156" cy="117" r="10" fill="#f1efe9" opacity=".5"/>
+  <circle cx="190" cy="117" r="10" fill="#f1efe9" opacity=".3"/>
+  <text x="240" y="127" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#fff">Pixieset → Droptop migration inventory</text>
+  <text x="145" y="215" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#191917">ITEM</text>
+  <text x="560" y="215" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#191917">STATUS</text>
+  <text x="815" y="215" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#191917">VERIFY BEFORE SWITCHING</text>
+  <g font-family="Arial, sans-serif" font-size="22" fill="#34332f">
+    <rect x="145" y="254" width="1110" height="92" rx="14" fill="#f6f4ef"/>
+    <text x="180" y="309">Original gallery files</text><text x="560" y="309" fill="#426047">Exported</text><text x="815" y="309">File count and backup copy</text>
+    <rect x="145" y="366" width="1110" height="92" rx="14" fill="#f6f4ef"/>
+    <text x="180" y="421">Client favorites</text><text x="560" y="421" fill="#8a5b22">In progress</text><text x="815" y="421">Names and selected filenames</text>
+    <rect x="145" y="478" width="1110" height="92" rx="14" fill="#f6f4ef"/>
+    <text x="180" y="533">Active client links</text><text x="560" y="533" fill="#8a5b22">In progress</text><text x="815" y="533">Replacement URL and password</text>
+    <rect x="145" y="590" width="1110" height="92" rx="14" fill="#f6f4ef"/>
+    <text x="180" y="645">Custom-domain records</text><text x="560" y="645" fill="#426047">Saved</text><text x="815" y="645">DNS copy and rollback plan</text>
+  </g>
+  <text x="145" y="724" font-family="Arial, sans-serif" font-size="16" fill="#77736b">Illustrated walkthrough — use your own account exports and records.</text>
+</svg>
