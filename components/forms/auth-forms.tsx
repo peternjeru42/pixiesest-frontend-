@@ -54,7 +54,7 @@ export function SignInForm({
         <SocialSection>{socialControl}</SocialSection>
         <form className={styles.form} onSubmit={submit} aria-busy={loading}>
           <fieldset className={styles.fields} disabled={loading}>
-            <EmailField id={`${id}-email`} value={email} onChange={setEmail}/>
+            <EmailField id={`${id}-email`} value={email} onChange={setEmail} placeholder="you@example.com"/>
             <div>
               <div className={styles.labelRow}>
                 <span className={styles.fieldLabel}>Password</span>
@@ -125,7 +125,7 @@ export function SignUpForm({
           <fieldset className={styles.fields} disabled={loading}>
             <NameField id={`${id}-name`} value={values.name} onChange={(value) => update('name', value)}/>
             <EmailField id={`${id}-email`} value={values.email} onChange={(value) => update('email', value)}/>
-            <PasswordField id={`${id}-password`} label="Password" value={values.password} onChange={(value) => update('password', value)} autoComplete="new-password" placeholder="At least 8 characters"/>
+            <PasswordField id={`${id}-password`} label="Password" value={values.password} onChange={(value) => update('password', value)} autoComplete="new-password"/>
             <label className={styles.terms}>
               <input type="checkbox" checked={accepted} onChange={(event) => setAccepted(event.target.checked)}/>
               <span>{termsLabel}</span>
@@ -188,13 +188,13 @@ function SocialSection({ children }: { children?: React.ReactNode }) {
   return <><div className={styles.social}>{children}</div><div className={styles.divider}><span>or continue with email</span></div></>;
 }
 
-function EmailField({ id, value, onChange }: { id: string; value: string; onChange: (value: string) => void }) {
+function EmailField({ id, value, onChange, placeholder }: { id: string; value: string; onChange: (value: string) => void; placeholder?: string }) {
   return (
     <label className={styles.field} htmlFor={id}>
       <span>Email address</span>
       <span className={styles.inputWrap}>
         <Mail className={styles.inputIcon} size={17} aria-hidden="true"/>
-        <input id={id} className={styles.input} type="email" inputMode="email" value={value} onChange={(event) => onChange(event.target.value)} autoComplete="email" placeholder="you@example.com" required/>
+        <input id={id} className={styles.input} type="email" inputMode="email" value={value} onChange={(event) => onChange(event.target.value)} autoComplete="email" placeholder={placeholder} required/>
       </span>
     </label>
   );
@@ -206,13 +206,13 @@ function NameField({ id, value, onChange }: { id: string; value: string; onChang
       <span>Name</span>
       <span className={styles.inputWrap}>
         <User className={styles.inputIcon} size={17} aria-hidden="true"/>
-        <input id={id} className={styles.input} value={value} onChange={(event) => onChange(event.target.value)} autoComplete="name" placeholder="Alex Morgan" minLength={2} required/>
+        <input id={id} className={styles.input} value={value} onChange={(event) => onChange(event.target.value)} autoComplete="name" minLength={2} required/>
       </span>
     </label>
   );
 }
 
-function PasswordField({ id, label, value, onChange, autoComplete, placeholder }: { id: string; label: string; value: string; onChange: (value: string) => void; autoComplete: 'current-password' | 'new-password'; placeholder: string }) {
+function PasswordField({ id, label, value, onChange, autoComplete, placeholder }: { id: string; label: string; value: string; onChange: (value: string) => void; autoComplete: 'current-password' | 'new-password'; placeholder?: string }) {
   const [visible, setVisible] = React.useState(false);
   return (
     <label className={styles.field} htmlFor={id}>

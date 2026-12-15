@@ -57,7 +57,7 @@ export function CollectionCard({
   }
 
   return (
-    <article className="group grid aspect-[6/5] grid-rows-[7fr_3fr] overflow-hidden rounded-md border border-line bg-white font-sans transition-[transform,box-shadow,border-color] duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-line-2 hover:shadow-lift motion-reduce:transform-none motion-reduce:transition-none">
+    <article className="group grid aspect-[6/5] grid-rows-[64fr_36fr] overflow-hidden rounded-md border border-line bg-white font-sans transition-[transform,box-shadow,border-color] duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-line-2 hover:shadow-lift motion-reduce:transform-none motion-reduce:transition-none">
       <div className="relative min-h-0 overflow-hidden bg-panel">
         <Link href={cardHref} className="block h-full">
           {c.cover ? (
@@ -67,7 +67,7 @@ export function CollectionCard({
               <ImageIcon size={28} strokeWidth={1.5}/>
             </div>
           )}
-          <span className="absolute bottom-2.5 left-2.5 rounded-md border border-bg/20 bg-ink/70 px-2 py-1 text-[10.5px] font-medium uppercase tracking-wider text-bg backdrop-blur">
+          <span className="absolute bottom-2.5 left-2.5 rounded-md border border-white/20 bg-black/55 px-2 py-1 text-[10px] font-medium uppercase tracking-[0.08em] text-white backdrop-blur-md">
             {c.date}
           </span>
         </Link>
@@ -77,24 +77,25 @@ export function CollectionCard({
             type="button"
             aria-label={`Open actions for ${c.title}`}
             onClick={openMenu}
-            className="absolute top-2 right-2 grid h-8 w-8 place-items-center rounded-md border border-bg/25 bg-ink/85 text-bg shadow-soft backdrop-blur transition-colors hover:bg-ink focus:outline-none focus:ring-2 focus:ring-bg/40"
+            className="absolute right-2.5 top-2.5 grid h-8 w-8 place-items-center rounded-md border border-white/20 bg-black/55 text-white backdrop-blur-md transition-[background-color,transform] duration-300 hover:scale-105 hover:bg-black/70 focus:outline-none focus:ring-2 focus:ring-white/50 motion-reduce:transform-none"
           >
             <MoreHorizontal size={13}/>
           </button>
         )}
       </div>
-      <div className="min-h-0 px-3 py-2.5">
-        <Link href={cardHref} className="block truncate text-[17px] font-semibold leading-tight tracking-[-0.02em] hover:underline">{c.title}</Link>
-        <div className="mt-1.5 flex min-w-0 items-center gap-2 text-[10px] font-medium uppercase leading-none tracking-[0.08em] text-muted">
-          <span>{c.counts.photos} photos</span>
-          {c.counts.videos > 0 && (<><span className="text-line-2">/</span><span>{c.counts.videos} video</span></>)}
-          <span className="text-line-2">/</span>
+      <div className="min-h-0 px-3.5 py-3">
+        <Link href={cardHref} className="block truncate text-[16px] font-normal leading-tight tracking-[-0.015em] text-ink hover:text-ink-2">{c.title}</Link>
+        <div className="mt-2 flex min-w-0 items-center gap-2 text-[9.5px] font-medium uppercase leading-none tracking-[0.09em] text-muted">
+          <span>{c.counts.photos} {c.counts.photos === 1 ? 'photo' : 'photos'}</span>
+          <span className="text-line-2">•</span>
+          <span>{c.counts.videos} {c.counts.videos === 1 ? 'video' : 'videos'}</span>
+          <span className="text-line-2">•</span>
           <span className="truncate">{c.folderName ?? 'No folder'}</span>
         </div>
-        <div className="mt-1.5 flex gap-3.5 text-[11px] leading-none text-muted">
-          <span className="inline-flex items-center gap-1"><Heart size={11}/>{c.counts.favorites}</span>
-          <span className="inline-flex items-center gap-1"><Download size={11}/>{c.counts.downloads}</span>
-          <span className="inline-flex items-center gap-1"><Eye size={11}/>{c.counts.views.toLocaleString()}</span>
+        <div className="mt-2.5 flex gap-4 text-[10.5px] leading-none text-muted">
+          <span className="inline-flex items-center gap-1.5" title="Favorites"><Heart size={11}/>{c.counts.favorites}</span>
+          <span className="inline-flex items-center gap-1.5" title="Downloads"><Download size={11}/>{c.counts.downloads}</span>
+          <span className="inline-flex items-center gap-1.5" title="Views"><Eye size={11}/>{c.counts.views.toLocaleString()}</span>
         </div>
       </div>
 
@@ -168,8 +169,19 @@ function CollectionActionDropdown({
   onDelete: () => void;
 }) {
   const [mounted, setMounted] = React.useState(false);
+  const [rendered, setRendered] = React.useState(false);
 
   React.useEffect(() => setMounted(true), []);
+
+  React.useEffect(() => {
+    if (open) {
+      setRendered(true);
+      return;
+    }
+    if (!rendered) return;
+    const timeout = window.setTimeout(() => setRendered(false), 160);
+    return () => window.clearTimeout(timeout);
+  }, [open, rendered]);
 
   React.useEffect(() => {
     if (!open) return;
@@ -177,19 +189,30 @@ function CollectionActionDropdown({
       if (event.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', onKey);
-    document.body.style.overflow = 'hidden';
     return () => {
       window.removeEventListener('keydown', onKey);
-      document.body.style.overflow = '';
     };
   }, [open, onClose]);
 
-  if (!open || !mounted) return null;
+  if (!rendered || !mounted) return null;
+
+  const exiting = !open;
 
   return createPortal(
-    <div className="fixed inset-0 z-[110]" onMouseDown={onClose}>
+    <div
+      className={cn(
+        'fixed inset-0 z-[110]',
+        exiting ? 'pointer-events-none animate-out fade-out-0 duration-150' : 'animate-in fade-in-0 duration-200',
+      )}
+      onMouseDown={onClose}
+    >
       <div
-        className="fixed max-h-[calc(100dvh-24px)] overflow-y-auto rounded-md border border-line bg-surface py-1.5 shadow-lift"
+        className={cn(
+          'fixed max-h-[calc(100dvh-24px)] origin-top-right overflow-y-auto rounded-md border border-line bg-white py-1.5 shadow-lift',
+          exiting
+            ? 'animate-out fade-out-0 zoom-out-95 slide-out-to-top-1 duration-150'
+            : 'animate-in fade-in-0 zoom-in-95 slide-in-from-top-1 duration-200 ease-out',
+        )}
         style={style}
         onMouseDown={(event) => event.stopPropagation()}
       >
