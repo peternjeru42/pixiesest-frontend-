@@ -28,14 +28,14 @@ export default async function DashboardPage() {
     }
 
     return (
-      <AdminLayout crumbs={[{ label: 'Studio' }, { label: 'Dashboard' }]}>
+      <AdminLayout crumbs={[{ label: 'Studio' }, { label: 'Dashboard' }]} mainClassName="bg-[#eee8e1]">
         <div className="px-6 lg:px-10 py-8 pb-20 max-w-[1600px] mx-auto">
           <PageHeader
             eyebrow="Dashboard unavailable"
             title="Dashboard data could not be loaded."
             sub="The backend API did not return the dashboard overview. Check the frontend API base URL and backend deployment status."
           />
-          <div className="bg-surface border border-line rounded-md p-5 text-sm text-muted">
+          <div className="bg-white border border-line rounded-md p-5 text-sm text-muted">
             {error instanceof DashboardApiError
               ? `Backend responded with status ${error.status}.`
               : 'The dashboard request failed before a response was received.'}
@@ -50,7 +50,7 @@ export default async function DashboardPage() {
   const storageProgress = storageLimit > 0 ? stats.storage_used_bytes / storageLimit : 0;
 
   return (
-    <AdminLayout crumbs={[{ label: 'Studio' }, { label: 'Dashboard' }]}>
+    <AdminLayout crumbs={[{ label: 'Studio' }, { label: 'Dashboard' }]} mainClassName="bg-[#eee8e1]">
       <div className="px-6 lg:px-10 py-8 pb-20 max-w-[1600px] mx-auto">
         <PageHeader
           title="Dashboard"
@@ -58,16 +58,17 @@ export default async function DashboardPage() {
         />
 
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 mb-3.5">
-          <StatsCard label="Photos" value={formatNumber(stats.photos)} delta={`${formatNumber(stats.photos_this_month)} this month`} up={stats.photos_this_month > 0} />
-          <StatsCard label="Collections" value={formatNumber(stats.collections)} delta={`${formatNumber(stats.published_collections)} published`} />
-          <StatsCard label="Gallery views" value={formatNumber(stats.gallery_views)} delta={`${formatNumber(stats.gallery_views_this_week)} this week`} up={stats.gallery_views_this_week > 0} />
-          <StatsCard label="Favorites" value={formatNumber(stats.favorite_lists)} delta={`${formatNumber(stats.pending_favorite_lists)} pending review`} />
+          <StatsCard className="bg-white" label="Photos" value={formatNumber(stats.photos)} delta={`${formatNumber(stats.photos_this_month)} this month`} up={stats.photos_this_month > 0} />
+          <StatsCard className="bg-white" label="Collections" value={formatNumber(stats.collections)} delta={`${formatNumber(stats.published_collections)} published`} />
+          <StatsCard className="bg-white" label="Gallery views" value={formatNumber(stats.gallery_views)} delta={`${formatNumber(stats.gallery_views_this_week)} this week`} up={stats.gallery_views_this_week > 0} />
+          <StatsCard className="bg-white" label="Favorites" value={formatNumber(stats.favorite_lists)} delta={`${formatNumber(stats.pending_favorite_lists)} pending review`} />
         </div>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
-          <StatsCard label="Videos" value={formatNumber(stats.videos)} delta={`${formatDuration(stats.video_duration_seconds)} total`} />
-          <StatsCard label="Downloads" value={formatNumber(stats.downloads)} delta={`${formatNumber(stats.downloads_this_week)} this week`} up={stats.downloads_this_week > 0} />
-          <StatsCard label="Sets" value={formatNumber(stats.sets)} />
+          <StatsCard className="bg-white" label="Videos" value={formatNumber(stats.videos)} delta={`${formatDuration(stats.video_duration_seconds)} total`} />
+          <StatsCard className="bg-white" label="Downloads" value={formatNumber(stats.downloads)} delta={`${formatNumber(stats.downloads_this_week)} this week`} up={stats.downloads_this_week > 0} />
+          <StatsCard className="bg-white" label="Sets" value={formatNumber(stats.sets)} />
           <StatsCard
+            className="bg-white"
             label="Storage"
             value={formatBytes(stats.storage_used_bytes)}
             delta={storageLimit > 0 ? `of ${formatBytes(storageLimit)}` : 'No quota set'}
@@ -111,13 +112,13 @@ export default async function DashboardPage() {
               ))}
             </div>
           ) : (
-            <div className="bg-surface border border-line rounded-md p-5 mb-5 text-sm text-muted">
+            <div className="bg-white border border-line rounded-md p-5 mb-5 text-sm text-muted">
               No uploads yet.
             </div>
           )}
 
           {latestCollection ? (
-            <div className="bg-surface border border-line rounded-md p-5">
+            <div className="bg-white border border-line rounded-md p-5">
               <div className="flex items-start justify-between gap-3 mb-3">
                 <div>
                   <div className="eyebrow mb-1.5">Latest collection</div>
@@ -148,7 +149,7 @@ export default async function DashboardPage() {
               </div>
             </div>
           ) : (
-            <div className="bg-surface border border-line rounded-md p-5 text-sm text-muted">
+            <div className="bg-white border border-line rounded-md p-5 text-sm text-muted">
               No collections yet.
             </div>
           )}

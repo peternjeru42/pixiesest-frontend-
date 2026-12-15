@@ -111,9 +111,13 @@ export function SignUpForm({
   return (
     <section className={`${styles.card} ${styles.signupCard}`} aria-labelledby={`${id}-title`}>
       <header className={styles.header}>
-        <span className={styles.mark} aria-hidden="true"><UserPlus size={23} strokeWidth={1.5}/></span>
-        <h1 id={`${id}-title`}>Create account</h1>
-        <p>Start sharing client work beautifully with Droptop.</p>
+        <div className={styles.signupHeaderRow}>
+          <span className={styles.mark} aria-hidden="true"><UserPlus size={22} strokeWidth={1.5}/></span>
+          <div className={styles.signupHeaderCopy}>
+            <h1 id={`${id}-title`}>Create account</h1>
+            <p>Start sharing client work beautifully with Droptop.</p>
+          </div>
+        </div>
       </header>
       <div className={styles.content}>
         <SocialSection>{socialControl}</SocialSection>

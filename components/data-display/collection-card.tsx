@@ -57,11 +57,11 @@ export function CollectionCard({
   }
 
   return (
-    <article className="group bg-surface border border-line rounded-md overflow-hidden flex flex-col transition-transform hover:-translate-y-0.5 hover:shadow-lift">
-      <div className="relative aspect-[16/11] bg-panel overflow-hidden">
+    <article className="group grid aspect-[6/5] grid-rows-[7fr_3fr] overflow-hidden rounded-md border border-line bg-white font-sans transition-[transform,box-shadow,border-color] duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-line-2 hover:shadow-lift motion-reduce:transform-none motion-reduce:transition-none">
+      <div className="relative min-h-0 overflow-hidden bg-panel">
         <Link href={cardHref} className="block h-full">
           {c.cover ? (
-            <img src={c.cover} alt="" className="w-full h-full object-cover transition-transform group-hover:scale-[1.02]"/>
+            <img src={c.cover} alt="" className="h-full w-full object-cover transition-transform duration-700 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.025] motion-reduce:transform-none motion-reduce:transition-none"/>
           ) : (
             <div className="grid h-full place-items-center bg-panel text-muted">
               <ImageIcon size={28} strokeWidth={1.5}/>
@@ -83,16 +83,15 @@ export function CollectionCard({
           </button>
         )}
       </div>
-      <div className="p-3.5">
-        <Link href={cardHref} className="serif text-[21px] leading-tight hover:underline">{c.title}</Link>
-        <div className="mono text-[10.5px] uppercase tracking-wider text-muted mt-2 flex gap-2 whitespace-nowrap">
+      <div className="min-h-0 px-3 py-2.5">
+        <Link href={cardHref} className="block truncate text-[17px] font-semibold leading-tight tracking-[-0.02em] hover:underline">{c.title}</Link>
+        <div className="mt-1.5 flex min-w-0 items-center gap-2 text-[10px] font-medium uppercase leading-none tracking-[0.08em] text-muted">
           <span>{c.counts.photos} photos</span>
           {c.counts.videos > 0 && (<><span className="text-line-2">/</span><span>{c.counts.videos} video</span></>)}
+          <span className="text-line-2">/</span>
+          <span className="truncate">{c.folderName ?? 'No folder'}</span>
         </div>
-        <div className="mono text-[10.5px] uppercase tracking-wider text-muted mt-1 truncate">
-          <span>{c.folderName ?? 'No folder'}</span>
-        </div>
-        <div className="flex gap-4 mt-2.5 text-[11.5px] text-muted">
+        <div className="mt-1.5 flex gap-3.5 text-[11px] leading-none text-muted">
           <span className="inline-flex items-center gap-1"><Heart size={11}/>{c.counts.favorites}</span>
           <span className="inline-flex items-center gap-1"><Download size={11}/>{c.counts.downloads}</span>
           <span className="inline-flex items-center gap-1"><Eye size={11}/>{c.counts.views.toLocaleString()}</span>
