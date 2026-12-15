@@ -3,6 +3,7 @@
 import * as React from 'react';
 import Script from 'next/script';
 import * as api from '@/lib/api';
+import { GoogleButton } from './auth-forms';
 
 type GoogleCredentialResponse = {
   credential?: string;
@@ -10,6 +11,11 @@ type GoogleCredentialResponse = {
 
 type GoogleButtonText = 'signin_with' | 'signup_with' | 'continue_with';
 type GoogleAuthIntent = 'login' | 'signup';
+
+type GooglePromptMomentNotification = {
+  isNotDisplayed: () => boolean;
+  isSkippedMoment: () => boolean;
+};
 
 type GoogleAuthButtonProps = {
   text: GoogleButtonText;
@@ -29,16 +35,7 @@ declare global {
             callback: (response: GoogleCredentialResponse) => void;
             auto_select?: boolean;
           }) => void;
-          renderButton: (
-            parent: HTMLElement,
-            options: {
-              theme?: 'outline' | 'filled_blue' | 'filled_black';
-              size?: 'large' | 'medium' | 'small';
-              shape?: 'rectangular' | 'pill' | 'circle' | 'square';
-              text?: GoogleButtonText;
-              width?: number;
-            }
-          ) => void;
+          prompt: (callback?: (notification: GooglePromptMomentNotification) => void) => void;
           cancel: () => void;
         };
       };
@@ -47,10 +44,11 @@ declare global {
 }
 
 export function GoogleAuthButton({ text, intent = 'login', redirectTo = '/dashboard', onError, onLoadingChange }: GoogleAuthButtonProps) {
-  const containerRef = React.useRef<HTMLDivElement>(null);
   const [scriptReady, setScriptReady] = React.useState(false);
+  const [initialized, setInitialized] = React.useState(false);
   const [authenticating, setAuthenticating] = React.useState(false);
   const clientId = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID;
+  const label = text === 'signup_with' ? 'Sign up with Google' : text === 'signin_with' ? 'Sign in with Google' : 'Continue with Google';
 
   const handleCredential = React.useCallback(
     async (response: GoogleCredentialResponse) => {
@@ -89,33 +87,39 @@ export function GoogleAuthButton({ text, intent = 'login', redirectTo = '/dashbo
   );
 
   React.useEffect(() => {
-    if (!scriptReady || !clientId || !containerRef.current || !window.google?.accounts?.id) {
+    if (!scriptReady || !clientId || !window.google?.accounts?.id) {
       return;
     }
-
-    const container = containerRef.current;
-    container.innerHTML = '';
 
     window.google.accounts.id.initialize({
       client_id: clientId,
       callback: handleCredential,
       auto_select: false,
     });
-
-    const buttonWidth = Math.min(Math.max(container.offsetWidth || 320, 240), 440);
-
-    window.google.accounts.id.renderButton(container, {
-      theme: 'outline',
-      size: 'large',
-      shape: 'rectangular',
-      text,
-      width: buttonWidth,
-    });
+    setInitialized(true);
 
     return () => {
+      setInitialized(false);
       window.google?.accounts.id.cancel();
     };
-  }, [clientId, handleCredential, scriptReady, text]);
+  }, [clientId, handleCredential, scriptReady]);
+
+  const requestGoogleSignIn = React.useCallback(() => {
+    const googleIdentity = window.google?.accounts?.id;
+    if (!initialized || !googleIdentity) {
+      onError('Google sign-in is still loading. Please try again.');
+      return;
+    }
+
+    onError('');
+    googleIdentity.prompt((notification) => {
+      if (notification.isNotDisplayed()) {
+        onError('Google sign-in could not open. Check your browser settings and try again.');
+      } else if (notification.isSkippedMoment()) {
+        onError('Google sign-in was dismissed. Please try again when you are ready.');
+      }
+    });
+  }, [initialized, onError]);
 
   if (!clientId) {
     return (
@@ -135,25 +139,14 @@ export function GoogleAuthButton({ text, intent = 'login', redirectTo = '/dashbo
         id="google-identity-services"
         src="https://accounts.google.com/gsi/client"
         strategy="afterInteractive"
+        onLoad={() => setScriptReady(true)}
         onReady={() => setScriptReady(true)}
       />
-      <div className="relative min-h-12 w-full overflow-hidden rounded-[14px] border border-[#d2d2d7] bg-white [&_iframe]:!h-[46px]">
-        <div
-          ref={containerRef}
-          aria-hidden={authenticating}
-          className={`min-h-[46px] w-full [&>div]:mx-auto ${authenticating ? 'invisible' : ''}`}
-        />
-        {authenticating ? (
-          <div
-            role="status"
-            aria-live="polite"
-            className="absolute inset-0 inline-flex h-[46px] w-full items-center justify-center gap-2 bg-white text-sm font-semibold text-[#1d1d1f]"
-          >
-            <span className="h-4 w-4 animate-spin rounded-full border-2 border-[#d8d1c4] border-t-[#171512]" aria-hidden="true" />
-            Signing you in...
-          </div>
-        ) : null}
-      </div>
+      <GoogleButton
+        label={authenticating ? 'Signing you in…' : label}
+        onClick={requestGoogleSignIn}
+        disabled={!initialized || authenticating}
+      />
     </>
   );
 }

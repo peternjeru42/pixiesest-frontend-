@@ -21,7 +21,14 @@ export function RegisterForm({ selectedPlan }: { selectedPlan?: string }) {
   async function onSubmit(values: SignUpValues) {
     setErr('');
     try {
-      await api.register({ ...values, businessName: '' });
+      const [firstName = '', ...remainingNames] = values.name.trim().replace(/\s+/g, ' ').split(' ');
+      await api.register({
+        firstName,
+        lastName: remainingNames.join(' '),
+        email: values.email,
+        password: values.password,
+        businessName: '',
+      });
       const planQuery = selectedPlan ? `&plan=${encodeURIComponent(selectedPlan)}` : '';
       router.push(`/verify-email?email=${encodeURIComponent(values.email)}${planQuery}`);
     } catch (error) {
